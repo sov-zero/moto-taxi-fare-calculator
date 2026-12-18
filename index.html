@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moto-Taxi Fare Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 360px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #1a202c;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #4a5568;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #15803d;
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 14px;
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: #166534;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>🏍️ Moto-Taxi Fare</h2>
+
+    <label for="distance">Trip Distance (km)</label>
+    <input type="number" id="distance" placeholder="e.g., 8.5" step="0.1" min="0" />
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="rushHour" />
+      <span>Rush Hour Surge (+20%)</span>
+    </label>
+
+    <button onclick="showFare()">Calculate Fare</button>
+
+    <div class="result-box" id="result"></div>
+  </div>
+
+  <script>
+    function calculateFare(distanceKm, isRushHour) {
+      const baseFare = 50; // First 2 km in PHP
+      const perKmRate = 10; // Rate per extra km
+      const surgeMultiplier = isRushHour ? 1.2 : 1.0;
+
+      let subtotal = baseFare;
+      if (distanceKm > 2) {
+        subtotal = baseFare + (distanceKm - 2) * perKmRate;
+      }
+
+      return (subtotal * surgeMultiplier).toFixed(2);
+    }
+
+    function showFare() {
+      const distanceInput = document.getElementById("distance").value;
+      const isRushHour = document.getElementById("rushHour").checked;
+      const resultBox = document.getElementById("result");
+
+      if (distanceInput === "" || Number(distanceInput) <= 0) {
+        resultBox.style.display = "block";
+        resultBox.style.color = "#b91c1c";
+        resultBox.style.backgroundColor = "#fef2f2";
+        resultBox.style.borderColor = "#fecaca";
+        resultBox.textContent = "Please enter a valid distance.";
+        return;
+      }
+
+      const fare = calculateFare(Number(distanceInput), isRushHour);
+      resultBox.style.display = "block";
+      resultBox.style.color = "#166534";
+      resultBox.style.backgroundColor = "#f0fdf4";
+      resultBox.style.borderColor = "#bbf7d0";
+      resultBox.textContent = "Estimated Fare: ₱" + fare;
+    }
+  </script>
+
+</body>
+</html>
